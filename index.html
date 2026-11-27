@@ -347,6 +347,10 @@ function analyze() {
 }
 
 function fmt(v, d = 1) { return v == null ? '–' : v.toFixed(d); }
+function dirHtml(c) {
+  if (Math.abs(c) < 0.5) return '<span style="color:var(--ok)">ぴったり</span>';
+  return c > 0 ? `<span style="color:var(--high)">高い ${fmt(c)}¢</span>` : `<span style="color:var(--low)">低い ${fmt(-c)}¢</span>`;
+}
 
 function render(o) {
   const s = stageInfo();
@@ -355,7 +359,7 @@ function render(o) {
   if (s.single) {
     $('beatCalc').textContent = '–';
     if (o.cents != null) {
-      $('dir').innerHTML = o.cents > 0 ? `<span style="color:var(--high)">高い ${fmt(o.cents)}¢</span>` : `<span style="color:var(--low)">低い ${fmt(-o.cents)}¢</span>`;
+      $('dir').innerHTML = dirHtml(o.cents);
       ok = Math.abs(o.cents) <= 3;
       st.textContent = refOsc ? '基準音と A線を一緒に鳴らして、うねりを止めましょう' : 'A線を弾いてください';
     } else { $('dir').textContent = '–'; st.textContent = 'A線を弾いてください'; }
@@ -366,7 +370,7 @@ function render(o) {
       `<span class="sub">${s.high}線</span><span>${fmt(o.fHigh, 2)} Hz（目標 ${s.fHigh.toFixed(2)}）</span>`;
     if (o.beatCalc != null) {
       $('beatCalc').innerHTML = fmt(Math.abs(o.beatCalc), 1) + '<span style="font-size:18px"> 回/秒</span>';
-      $('dir').innerHTML = o.cents > 0 ? `<span style="color:var(--high)">高い ${fmt(o.cents)}¢</span>` : `<span style="color:var(--low)">低い ${fmt(-o.cents)}¢</span>`;
+      $('dir').innerHTML = dirHtml(o.cents);
       ok = Math.abs(o.beatCalc) < 0.5;
       st.textContent = `${s.low}線と${s.high}線を一緒に弾いて、うねりを止めましょう`;
     } else {
